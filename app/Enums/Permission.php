@@ -191,6 +191,9 @@ enum Permission: string
     case UPDATE_ROLES = 'roles.update';
     case DELETE_ROLES = 'roles.delete';
 
+    // Contracts (installment sales) permissions are disabled while the feature is hidden.
+    // Commented out so they are no longer seeded or assignable. Uncomment to re-enable.
+    /*
     // Contracts
     case VIEW_CONTRACTS   = 'contracts.view';
     case CREATE_CONTRACTS = 'contracts.create';
@@ -218,15 +221,20 @@ enum Permission: string
 
     // Draws
     case VIEW_DRAWS = 'draws.view';
+    */
 
     // Logs
     case VIEW_LOGS = 'logs.view';
 
+    // Financial Records hidden with the contracts (installment sales) feature.
+    // Commented out so they are no longer seeded or assignable. Uncomment to re-enable.
+    /*
     // Financial Records
     case VIEW_FINANCIAL_RECORDS   = 'financial_records.view';
     case CREATE_FINANCIAL_RECORDS = 'financial_records.create';
     case UPDATE_FINANCIAL_RECORDS = 'financial_records.update';
     case DELETE_FINANCIAL_RECORDS = 'financial_records.delete';
+    */
 
     // Permissions
     case VIEW_PERMISSIONS = 'permissions.view';
@@ -274,8 +282,10 @@ enum Permission: string
             'sales', 'sale_returns'                            => 'green',
             'inventory_transfers', 'restocks', 'expirations' => 'cyan',
             'wallet', 'wallet_movements', 'wallet_transfers' => 'emerald',
-            'contracts', 'installments', 'subscriptions', 'draws', 'payments' => 'amber',
-            'financial_records' => 'lime',
+            // Contract permission colors disabled while the contracts (installment sales) feature is hidden.
+            // 'contracts', 'installments', 'subscriptions', 'draws', 'payments' => 'amber',
+            // Financial records color disabled while the feature is hidden.
+            // 'financial_records' => 'lime',
             'zakat'                          => 'violet',
             'roles', 'permissions'            => 'indigo',
             default                           => 'gray',

@@ -4,9 +4,11 @@ use App\Http\Controllers\Api\AccountController;
 use App\Http\Controllers\Api\Auth\AuthController;
 use App\Http\Controllers\Api\BranchController;
 use App\Http\Controllers\Api\ClientController;
-use App\Http\Controllers\Api\ContractController;
+// Contracts (installment sales) feature hidden: route and import are commented out below.
+// use App\Http\Controllers\Api\ContractController;
 use App\Http\Controllers\Api\DeviceTokenController;
-use App\Http\Controllers\Api\FinancialRecordController;
+// Financial records hidden with the contracts (installment sales) feature.
+// use App\Http\Controllers\Api\FinancialRecordController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\StockController;
 use App\Http\Controllers\Api\WalletController;
@@ -39,10 +41,11 @@ Route::prefix('v1')->middleware('api.key')->group(function () {
 
         Route::apiResource('wilayas', WilayaController::class)->only(['index']);
 
-        Route::apiResource('contracts', ContractController::class)->only(['index', 'store', 'show']);
-        Route::post('contracts/{contract}/approve', [ContractController::class, 'approve']);
-        Route::post('contracts/{contract}/reject', [ContractController::class, 'reject']);
-        Route::post('contracts/{contract}/configure', [ContractController::class, 'configure']);
+        // Contracts (installment sales) feature hidden: uncomment to re-enable.
+        // Route::apiResource('contracts', ContractController::class)->only(['index', 'store', 'show']);
+        // Route::post('contracts/{contract}/approve', [ContractController::class, 'approve']);
+        // Route::post('contracts/{contract}/reject', [ContractController::class, 'reject']);
+        // Route::post('contracts/{contract}/configure', [ContractController::class, 'configure']);
 
         Route::apiResource('branches', BranchController::class)->only(['index']);
 
@@ -56,10 +59,11 @@ Route::prefix('v1')->middleware('api.key')->group(function () {
 
         Route::apiResource('accounts', AccountController::class)->only(['index']);
 
-        Route::get('financial-records', [FinancialRecordController::class, 'index']);
-        Route::post('financial-records', [FinancialRecordController::class, 'store']);
-        Route::put('financial-records/{financial_record}', [FinancialRecordController::class, 'update']);
-        Route::delete('financial-records/{financial_record}', [FinancialRecordController::class, 'destroy']);
+        // Financial records hidden with the contracts (installment sales) feature.
+        // Route::get('financial-records', [FinancialRecordController::class, 'index']);
+        // Route::post('financial-records', [FinancialRecordController::class, 'store']);
+        // Route::put('financial-records/{financial_record}', [FinancialRecordController::class, 'update']);
+        // Route::delete('financial-records/{financial_record}', [FinancialRecordController::class, 'destroy']);
 
         Route::apiResource('wallet-transfers', WalletTransferController::class)->only(['index', 'store']);
     });

@@ -6,7 +6,8 @@ use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\CcpController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\ZakatController;
-use App\Http\Controllers\Web\Stats\ContractStatsController;
+// Contracts (installment sales) feature hidden: routes and imports are commented out below.
+// use App\Http\Controllers\Web\Stats\ContractStatsController;
 use App\Http\Controllers\Web\Stats\SaleStatsController;
 use App\Http\Controllers\Web\Stats\StatsController;
 use App\Http\Controllers\Web\AccountController;
@@ -19,12 +20,13 @@ use App\Http\Controllers\Web\BrandController;
 use App\Http\Controllers\Web\CategoryController;
 use App\Http\Controllers\Web\ClientController;
 use App\Http\Controllers\Web\ColorController;
-use App\Http\Controllers\Web\ContractController;
-use App\Http\Controllers\Web\ContractPaymentController;
-use App\Http\Controllers\Web\DrawController;
+// use App\Http\Controllers\Web\ContractController;
+// use App\Http\Controllers\Web\ContractPaymentController;
+// use App\Http\Controllers\Web\DrawController;
 use App\Http\Controllers\Web\ExpirationController;
-use App\Http\Controllers\Web\FinancialRecordController;
-use App\Http\Controllers\Web\InstallmentController;
+// Financial records hidden with the contracts (installment sales) feature.
+// use App\Http\Controllers\Web\FinancialRecordController;
+// use App\Http\Controllers\Web\InstallmentController;
 use App\Http\Controllers\Web\InventoryController;
 use App\Http\Controllers\Web\InventoryMovementController;
 use App\Http\Controllers\Web\InventoryTransferController;
@@ -39,7 +41,7 @@ use App\Http\Controllers\Web\RoleController;
 use App\Http\Controllers\Web\SaleController;
 use App\Http\Controllers\Web\SaleReturnController;
 use App\Http\Controllers\Web\StockController;
-use App\Http\Controllers\Web\SubscriptionController;
+// use App\Http\Controllers\Web\SubscriptionController;
 use App\Http\Controllers\Web\SupplierController;
 use App\Http\Controllers\Web\TypeController;
 use App\Http\Controllers\Web\UnitController;
@@ -83,8 +85,9 @@ Route::prefix('v1')->middleware('api.key')->group(function () {
         Route::get('zakat', [ZakatController::class, 'index']);
         Route::get('stats/sales', [SaleStatsController::class, 'index']);
         Route::post('stats/sales', [SaleStatsController::class, 'live']);
-        Route::get('stats/contracts', [ContractStatsController::class, 'index']);
-        Route::post('stats/contracts', [ContractStatsController::class, 'live']);
+        // Contract stats disabled while the contracts (installment sales) feature is hidden.
+        // Route::get('stats/contracts', [ContractStatsController::class, 'index']);
+        // Route::post('stats/contracts', [ContractStatsController::class, 'live']);
         Route::post('stats', [StatsController::class, 'index']);
     });
 
@@ -154,24 +157,26 @@ Route::prefix('v1')->middleware('api.key')->group(function () {
         Route::apiResource('expirations', ExpirationController::class);
         Route::post('expirations/{expiration}/approve', [ExpirationController::class, 'approve']);
 
-        Route::get('contracts/unprocessed', [ContractController::class, 'unprocessed']);
-        Route::get('contracts/delinquent', [ContractController::class, 'delinquent']);
-        Route::apiResource('contracts', ContractController::class)->only(['index', 'store', 'show', 'update']);
-        Route::post('contracts/{contract}/approve', [ContractController::class, 'approve']);
-        Route::post('contracts/{contract}/reject', [ContractController::class, 'reject']);
-        Route::post('contracts/{contract}/configure', [ContractController::class, 'configure']);
-        Route::post('contracts/{contract}/cancel', [ContractController::class, 'cancel']);
-        Route::post('contracts/{contract}/extend', [ContractController::class, 'extend']);
+        // Contracts (installment sales) feature hidden: uncomment to re-enable.
+        // Route::get('contracts/unprocessed', [ContractController::class, 'unprocessed']);
+        // Route::get('contracts/delinquent', [ContractController::class, 'delinquent']);
+        // Route::apiResource('contracts', ContractController::class)->only(['index', 'store', 'show', 'update']);
+        // Route::post('contracts/{contract}/approve', [ContractController::class, 'approve']);
+        // Route::post('contracts/{contract}/reject', [ContractController::class, 'reject']);
+        // Route::post('contracts/{contract}/configure', [ContractController::class, 'configure']);
+        // Route::post('contracts/{contract}/cancel', [ContractController::class, 'cancel']);
+        // Route::post('contracts/{contract}/extend', [ContractController::class, 'extend']);
 
-        Route::apiResource('contracts.payments', ContractPaymentController::class)->parameters(['payments' => 'contract_payment'])->only(['index', 'store']);
-        Route::apiResource('installments', InstallmentController::class)->only(['index']);
-        Route::apiResource('subscriptions', SubscriptionController::class)->only(['index']);
-        Route::apiResource('draws', DrawController::class)->only(['index']);
+        // Route::apiResource('contracts.payments', ContractPaymentController::class)->parameters(['payments' => 'contract_payment'])->only(['index', 'store']);
+        // Route::apiResource('installments', InstallmentController::class)->only(['index']);
+        // Route::apiResource('subscriptions', SubscriptionController::class)->only(['index']);
+        // Route::apiResource('draws', DrawController::class)->only(['index']);
 
-        Route::get('financial-records', [FinancialRecordController::class, 'index']);
-        Route::post('financial-records', [FinancialRecordController::class, 'store']);
-        Route::put('financial-records/{financial_record}', [FinancialRecordController::class, 'update']);
-        Route::delete('financial-records/{financial_record}', [FinancialRecordController::class, 'destroy']);
+        // Financial records hidden with the contracts (installment sales) feature.
+        // Route::get('financial-records', [FinancialRecordController::class, 'index']);
+        // Route::post('financial-records', [FinancialRecordController::class, 'store']);
+        // Route::put('financial-records/{financial_record}', [FinancialRecordController::class, 'update']);
+        // Route::delete('financial-records/{financial_record}', [FinancialRecordController::class, 'destroy']);
 
         Route::get('logs', [ActivityLogController::class, 'index']);
 

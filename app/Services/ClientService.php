@@ -24,7 +24,7 @@ class ClientService
         $query->byUserBranches();
 
         return QueryBuilder::for($query, $request)
-            ->with(['branch', 'wilaya', 'financialRecords'])
+            ->with(['branch', 'wilaya'])
             ->allowedFilters(
                 AllowedFilter::partial('firstname'),
                 AllowedFilter::partial('lastname'),
@@ -253,7 +253,7 @@ class ClientService
         return Client::query()
             ->where('ccp_number', $keyword)
             ->orWhere('nin', $keyword)
-            ->with(['branch', 'wilaya', 'financialRecords'])
+            ->with(['branch', 'wilaya'])
             ->first();
     }
 
@@ -276,7 +276,7 @@ class ClientService
 
     public function show(Client $client): Client
     {
-        return $client->loadMissing(['branch', 'wilaya', 'financialRecords']);
+        return $client->loadMissing(['branch', 'wilaya']);
     }
 
     public function update(Client $client, array $data, Request $request): Client

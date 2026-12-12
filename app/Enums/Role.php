@@ -193,6 +193,8 @@ enum Role: string
                 Permission::VIEW_WALLET_TRANSFERS->value,
                 Permission::CREATE_WALLET_TRANSFERS->value,
                 Permission::DELETE_WALLET_TRANSFERS->value,
+                // Contracts (installment sales) permissions are disabled while the feature is hidden.
+                /*
                 // Contracts
                 Permission::VIEW_CONTRACTS->value,
                 Permission::CREATE_CONTRACTS->value,
@@ -209,11 +211,15 @@ enum Role: string
                 // Payments
                 Permission::VIEW_PAYMENTS->value,
                 Permission::CREATE_PAYMENTS->value,
+                */
+                // Financial Records hidden with the contracts (installment sales) feature.
+                /*
                 // Financial Records
                 Permission::VIEW_FINANCIAL_RECORDS->value,
                 Permission::CREATE_FINANCIAL_RECORDS->value,
                 Permission::UPDATE_FINANCIAL_RECORDS->value,
                 Permission::DELETE_FINANCIAL_RECORDS->value,
+                */
                 // Zakat
                 Permission::VIEW_ZAKAT->value,
             ],
@@ -284,6 +290,8 @@ enum Role: string
                 // Wallet Transfers: view + create
                 Permission::VIEW_WALLET_TRANSFERS->value,
                 Permission::CREATE_WALLET_TRANSFERS->value,
+                // Contracts (installment sales) permissions are disabled while the feature is hidden.
+                /*
                 // Contracts
                 Permission::VIEW_CONTRACTS->value,
                 Permission::CREATE_CONTRACTS->value,
@@ -293,9 +301,13 @@ enum Role: string
                 // Payments
                 Permission::VIEW_PAYMENTS->value,
                 Permission::CREATE_PAYMENTS->value,
+                */
+                // Financial Records hidden with the contracts (installment sales) feature.
+                /*
                 // Financial Records
                 Permission::VIEW_FINANCIAL_RECORDS->value,
                 Permission::CREATE_FINANCIAL_RECORDS->value,
+                */
                 // Zakat
                 Permission::VIEW_ZAKAT->value,
                 // Stats

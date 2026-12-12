@@ -42,7 +42,8 @@ class ClientResource extends JsonResource
                 'name' => $media->file_name,
             ])->values(),
             'metadata'   => $this->metadata,
-            'financial_records' => FinancialRecordResource::collection($this->whenLoaded('financialRecords')),
+            // Financial records hidden with the contracts (installment sales) feature.
+            // 'financial_records' => FinancialRecordResource::collection($this->whenLoaded('financialRecords')),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
             'created_by' => new AvatarResource($this->whenLoaded('creator')),
