@@ -44,7 +44,7 @@ class RoleService
             throw new Exception(__('roles.cannot_update_admin'), 422);
         }
 
-        if ($isDefault && isset($data['name'])) {
+        if ($isDefault && isset($data['name']) && $data['name'] !== $role->name) {
             throw new Exception(__('roles.cannot_update_default_name'), 422);
         }
 
