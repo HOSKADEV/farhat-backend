@@ -1,6 +1,7 @@
 <?php
 
-use App\Http\Controllers\Api\AccountController;
+// Accounts feature hidden: route and import are commented out below.
+// use App\Http\Controllers\Api\AccountController;
 use App\Http\Controllers\Api\Auth\AuthController;
 use App\Http\Controllers\Api\BranchController;
 use App\Http\Controllers\Api\ClientController;
@@ -57,7 +58,8 @@ Route::prefix('v1')->middleware('api.key')->group(function () {
 
         Route::apiResource('wallet-movements', WalletMovementController::class)->only(['index']);
 
-        Route::apiResource('accounts', AccountController::class)->only(['index']);
+        // Accounts feature hidden: uncomment to re-enable.
+        // Route::apiResource('accounts', AccountController::class)->only(['index']);
 
         // Financial records hidden with the contracts (installment sales) feature.
         // Route::get('financial-records', [FinancialRecordController::class, 'index']);

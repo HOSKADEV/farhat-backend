@@ -64,6 +64,8 @@ enum Role: string
                 Permission::CREATE_BRANCHES->value,
                 Permission::UPDATE_BRANCHES->value,
                 Permission::DELETE_BRANCHES->value,
+                // Accounts hidden: permissions disabled while the accounts feature is hidden.
+                /*
                 // Accounts
                 Permission::VIEW_ACCOUNTS->value,
                 Permission::CREATE_ACCOUNTS->value,
@@ -75,6 +77,7 @@ enum Role: string
                 // Account Draw Locks
                 Permission::VIEW_ACCOUNT_DRAW_LOCKS->value,
                 Permission::CREATE_ACCOUNT_DRAW_LOCKS->value,
+                */
                 // Wilayas
                 Permission::VIEW_WILAYAS->value,
                 Permission::CREATE_WILAYAS->value,
@@ -225,13 +228,16 @@ enum Role: string
             ],
 
             self::EMPLOYEE => [
-                // View only: branches, accounts, wilayas, categories, types, brands, colors, suppliers
+                // View only: branches, wilayas, categories, types, brands, colors, suppliers
                 Permission::VIEW_BRANCHES->value,
+                // Accounts hidden: permissions disabled while the accounts feature is hidden.
+                /*
                 Permission::VIEW_ACCOUNTS->value,
                 Permission::VIEW_ACCOUNT_DRAW_LOCKS->value,
                 Permission::IMPORT_ACCOUNTS->value,
                 Permission::EXPORT_REGISTRATIONS->value,
                 Permission::EXPORT_CANCELATIONS->value,
+                */
                 Permission::VIEW_WILAYAS->value,
                 Permission::VIEW_CATEGORIES->value,
                 Permission::VIEW_TYPES->value,

@@ -1,17 +1,18 @@
 <?php
 
-use App\Http\Controllers\AccountExportImportController;
+// Accounts feature hidden: routes and imports are commented out below.
+// use App\Http\Controllers\AccountExportImportController;
 use App\Http\Controllers\DeviceTokenController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\CcpController;
-use App\Http\Controllers\ImportController;
+// use App\Http\Controllers\ImportController;
 use App\Http\Controllers\ZakatController;
 // Contracts (installment sales) feature hidden: routes and imports are commented out below.
 // use App\Http\Controllers\Web\Stats\ContractStatsController;
 use App\Http\Controllers\Web\Stats\SaleStatsController;
 use App\Http\Controllers\Web\Stats\StatsController;
-use App\Http\Controllers\Web\AccountController;
-use App\Http\Controllers\Web\AccountDrawLockController;
+// use App\Http\Controllers\Web\AccountController;
+// use App\Http\Controllers\Web\AccountDrawLockController;
 use App\Http\Controllers\Web\ActivityLogController;
 use App\Http\Controllers\Web\Auth\AuthController;
 use App\Http\Controllers\Web\BatchController;
@@ -60,8 +61,9 @@ Route::get('/docs', function () {
     return response()->file(resource_path('views/docs.html'));
 });
 
-Route::get('/import', [ImportController::class, 'show']);
-Route::post('/import', [ImportController::class, 'store']);
+// Accounts feature hidden: uncomment to re-enable.
+// Route::get('/import', [ImportController::class, 'show']);
+// Route::post('/import', [ImportController::class, 'store']);
 
 Route::prefix('v1')->middleware('api.key')->group(function () {
 
@@ -76,11 +78,12 @@ Route::prefix('v1')->middleware('api.key')->group(function () {
     });
 
     Route::middleware(['auth:sanctum','user.active'])->group(function () {
-        Route::get('export/registrations', [AccountExportImportController::class, 'exportRegistrations']);
-        Route::get('export/cancellations', [AccountExportImportController::class, 'exportCancellations']);
-        Route::get('preview/registrations', [AccountExportImportController::class, 'previewRegistrations']);
-        Route::get('preview/cancellations', [AccountExportImportController::class, 'previewCancellations']);
-        Route::post('import', [AccountExportImportController::class, 'import']);
+        // Accounts feature hidden: uncomment to re-enable.
+        // Route::get('export/registrations', [AccountExportImportController::class, 'exportRegistrations']);
+        // Route::get('export/cancellations', [AccountExportImportController::class, 'exportCancellations']);
+        // Route::get('preview/registrations', [AccountExportImportController::class, 'previewRegistrations']);
+        // Route::get('preview/cancellations', [AccountExportImportController::class, 'previewCancellations']);
+        // Route::post('import', [AccountExportImportController::class, 'import']);
         Route::post('ccp/info', [CcpController::class, 'info']);
         Route::get('zakat', [ZakatController::class, 'index']);
         Route::get('stats/sales', [SaleStatsController::class, 'index']);
@@ -104,8 +107,9 @@ Route::prefix('v1')->middleware('api.key')->group(function () {
         Route::apiResource('roles', RoleController::class);
         Route::get('permissions', [PermissionController::class, 'index']);
         Route::apiResource('branches', BranchController::class);
-        Route::apiResource('accounts', AccountController::class);
-        Route::apiResource('account-draw-locks', AccountDrawLockController::class)->only(['index', 'store']);
+        // Accounts feature hidden: uncomment to re-enable.
+        // Route::apiResource('accounts', AccountController::class);
+        // Route::apiResource('account-draw-locks', AccountDrawLockController::class)->only(['index', 'store']);
         Route::apiResource('wilayas', WilayaController::class);
         Route::apiResource('categories', CategoryController::class);
         Route::apiResource('brands', BrandController::class);
